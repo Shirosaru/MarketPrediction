@@ -1,0 +1,10 @@
+[Unit]
+Description=Run paper-only crypto research daily
+
+[Timer]
+OnCalendar=*-*-* 01:10:00 UTC
+Persistent=true
+Unit=market-research.service
+
+[Install]
+WantedBy=timers.target

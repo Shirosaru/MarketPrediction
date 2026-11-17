@@ -1,0 +1,605 @@
+[
+    {
+        "symbol": "BTC",
+        "id": "bitcoin",
+        "name": "Bitcoin",
+        "mcap": 1388194553518.0,
+        "vol": 79744818156.0,
+        "vol_to_mcap": 0.05744498705452239,
+        "commit_count_4w": 108
+    },
+    {
+        "symbol": "ETH",
+        "id": "ethereum",
+        "name": "Ethereum",
+        "mcap": 252958947133.0,
+        "vol": 46204242541.0,
+        "vol_to_mcap": 0.18265510299071125,
+        "commit_count_4w": 41
+    },
+    {
+        "symbol": "XRP",
+        "id": "ripple",
+        "name": "XRP",
+        "mcap": 87624958582.0,
+        "vol": 6857390602.0,
+        "vol_to_mcap": 0.07825841761263498,
+        "commit_count_4w": 4
+    },
+    {
+        "symbol": "SOL",
+        "id": "solana",
+        "name": "Solana",
+        "mcap": 50283002126.0,
+        "vol": 6593499557.0,
+        "vol_to_mcap": 0.13112780220397138,
+        "commit_count_4w": 171
+    },
+    {
+        "symbol": "TRX",
+        "id": "tron",
+        "name": "TRON",
+        "mcap": 26265985926.0,
+        "vol": 841413858.0,
+        "vol_to_mcap": 0.032034352731724676,
+        "commit_count_4w": 19
+    },
+    {
+        "symbol": "LINK",
+        "id": "chainlink",
+        "name": "Chainlink",
+        "mcap": 6346254203.0,
+        "vol": 701993807.0,
+        "vol_to_mcap": 0.11061545670013559,
+        "commit_count_4w": 87
+    },
+    {
+        "symbol": "XLM",
+        "id": "stellar",
+        "name": "Stellar",
+        "mcap": 5321841094.0,
+        "vol": 203093026.0,
+        "vol_to_mcap": 0.03816217403202306,
+        "commit_count_4w": 86
+    },
+    {
+        "symbol": "LTC",
+        "id": "litecoin",
+        "name": "Litecoin",
+        "mcap": 4275155291.0,
+        "vol": 590783284.0,
+        "vol_to_mcap": 0.13818990043325657,
+        "commit_count_4w": 1
+    },
+    {
+        "symbol": "AVAX",
+        "id": "avalanche-2",
+        "name": "Avalanche",
+        "mcap": 4018935453.0,
+        "vol": 450452769.0,
+        "vol_to_mcap": 0.11208260850861693,
+        "commit_count_4w": 50
+    },
+    {
+        "symbol": "ZEC",
+        "id": "zcash",
+        "name": "Zcash",
+        "mcap": 3988978311.0,
+        "vol": 428793538.0,
+        "vol_to_mcap": 0.10749457745046134,
+        "commit_count_4w": 34
+    },
+    {
+        "symbol": "SUI",
+        "id": "sui",
+        "name": "Sui",
+        "mcap": 3894386219.0,
+        "vol": 917528514.0,
+        "vol_to_mcap": 0.2356028555985397,
+        "commit_count_4w": 219
+    },
+    {
+        "symbol": "CRO",
+        "id": "crypto-com-chain",
+        "name": "Cronos",
+        "mcap": 3175178952.0,
+        "vol": 24334902.0,
+        "vol_to_mcap": 0.007664104092360461,
+        "commit_count_4w": 5
+    },
+    {
+        "symbol": "NEAR",
+        "id": "near",
+        "name": "NEAR Protocol",
+        "mcap": 1402245724.0,
+        "vol": 190283161.0,
+        "vol_to_mcap": 0.1356988705640011,
+        "commit_count_4w": 65
+    },
+    {
+        "symbol": "ICP",
+        "id": "internet-computer",
+        "name": "Internet Computer",
+        "mcap": 1380311377.0,
+        "vol": 91500103.0,
+        "vol_to_mcap": 0.06628946520666112,
+        "commit_count_4w": 567
+    },
+    {
+        "symbol": "ASTER",
+        "id": "aster-2",
+        "name": "Aster",
+        "mcap": 1345686633.0,
+        "vol": 208503816.0,
+        "vol_to_mcap": 0.1549423252686794,
+        "commit_count_4w": 3
+    },
+    {
+        "symbol": "ALGO",
+        "id": "algorand",
+        "name": "Algorand",
+        "mcap": 873183563.0,
+        "vol": 53232197.0,
+        "vol_to_mcap": 0.060963352101028954,
+        "commit_count_4w": 7
+    },
+    {
+        "symbol": "ARB",
+        "id": "arbitrum",
+        "name": "Arbitrum",
+        "mcap": 706011032.0,
+        "vol": 143894276.0,
+        "vol_to_mcap": 0.2038130701617705,
+        "commit_count_4w": 1
+    },
+    {
+        "symbol": "VET",
+        "id": "vechain",
+        "name": "VeChain",
+        "mcap": 701625947.0,
+        "vol": 23114073.0,
+        "vol_to_mcap": 0.032943583541673094,
+        "commit_count_4w": 83
+    },
+    {
+        "symbol": "DASH",
+        "id": "dash",
+        "name": "Dash",
+        "mcap": 465433042.0,
+        "vol": 82833805.0,
+        "vol_to_mcap": 0.17797147500327232,
+        "commit_count_4w": 51
+    },
+    {
+        "symbol": "DCR",
+        "id": "decred",
+        "name": "Decred",
+        "mcap": 403460058.0,
+        "vol": 5887853.0,
+        "vol_to_mcap": 0.014593397495620247,
+        "commit_count_4w": 8
+    },
+    {
+        "symbol": "GNO",
+        "id": "gnosis",
+        "name": "Gnosis",
+        "mcap": 313690520.0,
+        "vol": 6942471.0,
+        "vol_to_mcap": 0.022131593265872364,
+        "commit_count_4w": 1
+    },
+    {
+        "symbol": "LDO",
+        "id": "lido-dao",
+        "name": "Lido DAO",
+        "mcap": 310062593.0,
+        "vol": 49502293.0,
+        "vol_to_mcap": 0.15965258021305395,
+        "commit_count_4w": 2
+    },
+    {
+        "symbol": "GRT",
+        "id": "the-graph",
+        "name": "The Graph",
+        "mcap": 303290156.0,
+        "vol": 21043720.0,
+        "vol_to_mcap": 0.06938477752637642,
+        "commit_count_4w": 34
+    },
+    {
+        "symbol": "TIA",
+        "id": "celestia",
+        "name": "Celestia",
+        "mcap": 302626285.0,
+        "vol": 43041750.0,
+        "vol_to_mcap": 0.14222740103358833,
+        "commit_count_4w": 5
+    },
+    {
+        "symbol": "ZK",
+        "id": "zksync",
+        "name": "ZKsync",
+        "mcap": 249026975.0,
+        "vol": 73321821.0,
+        "vol_to_mcap": 0.29443324764315193,
+        "commit_count_4w": 16
+    },
+    {
+        "symbol": "MANA",
+        "id": "decentraland",
+        "name": "Decentraland",
+        "mcap": 205709432.0,
+        "vol": 25022429.0,
+        "vol_to_mcap": 0.12163967765950566,
+        "commit_count_4w": 8
+    },
+    {
+        "symbol": "GALA",
+        "id": "gala",
+        "name": "GALA",
+        "mcap": 203587944.0,
+        "vol": 39113978.0,
+        "vol_to_mcap": 0.19212325264211128,
+        "commit_count_4w": 17
+    },
+    {
+        "symbol": "NEO",
+        "id": "neo",
+        "name": "NEO",
+        "mcap": 198419297.0,
+        "vol": 14498011.0,
+        "vol_to_mcap": 0.07306754544140937,
+        "commit_count_4w": 18
+    },
+    {
+        "symbol": "LUNC",
+        "id": "terra-luna",
+        "name": "Terra Luna Classic",
+        "mcap": 198086891.0,
+        "vol": 18351076.0,
+        "vol_to_mcap": 0.09264154688560386,
+        "commit_count_4w": 2
+    },
+    {
+        "symbol": "BAT",
+        "id": "basic-attention-token",
+        "name": "Basic Attention",
+        "mcap": 184077986.0,
+        "vol": 16081139.0,
+        "vol_to_mcap": 0.08736046797035252,
+        "commit_count_4w": 72
+    },
+    {
+        "symbol": "W",
+        "id": "wormhole",
+        "name": "Wormhole",
+        "mcap": 112590101.0,
+        "vol": 19342360.0,
+        "vol_to_mcap": 0.1717944990563602,
+        "commit_count_4w": 9
+    },
+    {
+        "symbol": "GAS",
+        "id": "gas",
+        "name": "Gas",
+        "mcap": 111791194.0,
+        "vol": 4325573.0,
+        "vol_to_mcap": 0.038693324985866064,
+        "commit_count_4w": 13
+    },
+    {
+        "symbol": "ZEN",
+        "id": "zencash",
+        "name": "Horizen",
+        "mcap": 108774496.0,
+        "vol": 29857936.0,
+        "vol_to_mcap": 0.274493903423832,
+        "commit_count_4w": 3
+    },
+    {
+        "symbol": "XVG",
+        "id": "verge",
+        "name": "Verge",
+        "mcap": 97501639.0,
+        "vol": 7417824.0,
+        "vol_to_mcap": 0.0760789672468993,
+        "commit_count_4w": 19
+    },
+    {
+        "symbol": "MINA",
+        "id": "mina-protocol",
+        "name": "Mina Protocol",
+        "mcap": 85945470.0,
+        "vol": 7244827.0,
+        "vol_to_mcap": 0.08429562372513641,
+        "commit_count_4w": 92
+    },
+    {
+        "symbol": "ZIL",
+        "id": "zilliqa",
+        "name": "Zilliqa",
+        "mcap": 84785603.0,
+        "vol": 23848598.0,
+        "vol_to_mcap": 0.281281221765917,
+        "commit_count_4w": 12
+    },
+    {
+        "symbol": "CKB",
+        "id": "nervos-network",
+        "name": "Nervos Network",
+        "mcap": 84633161.0,
+        "vol": 4138084.0,
+        "vol_to_mcap": 0.0488943571421136,
+        "commit_count_4w": 100
+    },
+    {
+        "symbol": "KSM",
+        "id": "kusama",
+        "name": "Kusama",
+        "mcap": 81720593.0,
+        "vol": 9043139.0,
+        "vol_to_mcap": 0.11065924350304213,
+        "commit_count_4w": 8
+    },
+    {
+        "symbol": "XNO",
+        "id": "nano",
+        "name": "Nano",
+        "mcap": 78670592.0,
+        "vol": 937305.0,
+        "vol_to_mcap": 0.011914299564442073,
+        "commit_count_4w": 60
+    },
+    {
+        "symbol": "DGB",
+        "id": "digibyte",
+        "name": "DigiByte",
+        "mcap": 76878628.0,
+        "vol": 2939076.0,
+        "vol_to_mcap": 0.0382300787157648,
+        "commit_count_4w": 19
+    },
+    {
+        "symbol": "ASTR",
+        "id": "astar",
+        "name": "Astar",
+        "mcap": 68390054.0,
+        "vol": 3654508.0,
+        "vol_to_mcap": 0.05343624966285302,
+        "commit_count_4w": 6
+    },
+    {
+        "symbol": "VTHO",
+        "id": "vethor-token",
+        "name": "VeThor",
+        "mcap": 59678175.0,
+        "vol": 1451393.0,
+        "vol_to_mcap": 0.024320331511478024,
+        "commit_count_4w": 92
+    },
+    {
+        "symbol": "XVS",
+        "id": "venus",
+        "name": "Venus",
+        "mcap": 57131794.0,
+        "vol": 4354779.0,
+        "vol_to_mcap": 0.07622338972936855,
+        "commit_count_4w": 16
+    },
+    {
+        "symbol": "CELO",
+        "id": "celo",
+        "name": "Celo",
+        "mcap": 49842654.0,
+        "vol": 11660563.0,
+        "vol_to_mcap": 0.23394747398483234,
+        "commit_count_4w": 3
+    },
+    {
+        "symbol": "GWEI",
+        "id": "ethgas-2",
+        "name": "ETHGas",
+        "mcap": 48121242.0,
+        "vol": 18767055.0,
+        "vol_to_mcap": 0.3899952332901133,
+        "commit_count_4w": 4
+    },
+    {
+        "symbol": "UMA",
+        "id": "uma",
+        "name": "UMA",
+        "mcap": 47662481.0,
+        "vol": 6095217.0,
+        "vol_to_mcap": 0.1278829148654683,
+        "commit_count_4w": 11
+    },
+    {
+        "symbol": "ARDR",
+        "id": "ardor",
+        "name": "Ardor",
+        "mcap": 46812825.0,
+        "vol": 22053895.0,
+        "vol_to_mcap": 0.4711079709459961,
+        "commit_count_4w": 1
+    },
+    {
+        "symbol": "QUAI",
+        "id": "quai-network",
+        "name": "Quai Network",
+        "mcap": 46497690.0,
+        "vol": 1016535.0,
+        "vol_to_mcap": 0.021862053792349685,
+        "commit_count_4w": 13
+    },
+    {
+        "symbol": "SNT",
+        "id": "status",
+        "name": "Status",
+        "mcap": 43974300.0,
+        "vol": 2146345.0,
+        "vol_to_mcap": 0.04880907712004512,
+        "commit_count_4w": 115
+    },
+    {
+        "symbol": "APTM",
+        "id": "apertum",
+        "name": "Apertum",
+        "mcap": 40482247.0,
+        "vol": 1478757.0,
+        "vol_to_mcap": 0.036528530642086145,
+        "commit_count_4w": 58
+    },
+    {
+        "symbol": "RLC",
+        "id": "iexec-rlc",
+        "name": "iExec RLC",
+        "mcap": 33693997.0,
+        "vol": 3295438.0,
+        "vol_to_mcap": 0.09780489978674836,
+        "commit_count_4w": 9
+    },
+    {
+        "symbol": "CTK",
+        "id": "certik",
+        "name": "Shentu",
+        "mcap": 33061486.0,
+        "vol": 751022.0,
+        "vol_to_mcap": 0.02271591785075843,
+        "commit_count_4w": 1
+    },
+    {
+        "symbol": "SCRT",
+        "id": "secret",
+        "name": "Secret",
+        "mcap": 32601291.0,
+        "vol": 2422866.0,
+        "vol_to_mcap": 0.0743180998568431,
+        "commit_count_4w": 9
+    },
+    {
+        "symbol": "LSK",
+        "id": "lisk",
+        "name": "Lisk",
+        "mcap": 30870200.0,
+        "vol": 9999986.0,
+        "vol_to_mcap": 0.3239365472202966,
+        "commit_count_4w": 4
+    },
+    {
+        "symbol": "BOLD",
+        "id": "liquity-bold-2",
+        "name": "BOLD",
+        "mcap": 30668323.0,
+        "vol": 764249.0,
+        "vol_to_mcap": 0.02491981710248715,
+        "commit_count_4w": 1
+    },
+    {
+        "symbol": "FLUX",
+        "id": "zelcash",
+        "name": "Flux",
+        "mcap": 29877385.0,
+        "vol": 2393792.0,
+        "vol_to_mcap": 0.08012053263697609,
+        "commit_count_4w": 2
+    },
+    {
+        "symbol": "OSMO",
+        "id": "osmosis",
+        "name": "Osmosis",
+        "mcap": 29706447.0,
+        "vol": 1875244.0,
+        "vol_to_mcap": 0.06312582585187652,
+        "commit_count_4w": 2
+    },
+    {
+        "symbol": "ZCHF",
+        "id": "frankencoin",
+        "name": "Frankencoin",
+        "mcap": 29104374.0,
+        "vol": 2940145.0,
+        "vol_to_mcap": 0.1010207263004523,
+        "commit_count_4w": 2
+    },
+    {
+        "symbol": "ORE",
+        "id": "ore",
+        "name": "ORE",
+        "mcap": 28106805.0,
+        "vol": 838534.0,
+        "vol_to_mcap": 0.02983384272954539,
+        "commit_count_4w": 15
+    },
+    {
+        "symbol": "DIA",
+        "id": "dia-data",
+        "name": "DIA",
+        "mcap": 25321113.0,
+        "vol": 2883246.0,
+        "vol_to_mcap": 0.11386726957855288,
+        "commit_count_4w": 3
+    },
+    {
+        "symbol": "CTSI",
+        "id": "cartesi",
+        "name": "Cartesi",
+        "mcap": 25157043.0,
+        "vol": 2463449.0,
+        "vol_to_mcap": 0.09792283616162678,
+        "commit_count_4w": 1
+    },
+    {
+        "symbol": "AURORA",
+        "id": "aurora-near",
+        "name": "Aurora",
+        "mcap": 22142369.0,
+        "vol": 1482677.0,
+        "vol_to_mcap": 0.06696108261947943,
+        "commit_count_4w": 15
+    },
+    {
+        "symbol": "NYM",
+        "id": "nym",
+        "name": "Nym",
+        "mcap": 19997767.0,
+        "vol": 762196.0,
+        "vol_to_mcap": 0.03811405543428924,
+        "commit_count_4w": 74
+    },
+    {
+        "symbol": "MOVR",
+        "id": "moonriver",
+        "name": "Moonriver",
+        "mcap": 17282021.0,
+        "vol": 1309537.0,
+        "vol_to_mcap": 0.07577452891649651,
+        "commit_count_4w": 24
+    },
+    {
+        "symbol": "STORJ",
+        "id": "storj",
+        "name": "Storj",
+        "mcap": 15725072.0,
+        "vol": 25805727.0,
+        "vol_to_mcap": 1.6410562062927279,
+        "commit_count_4w": 124
+    },
+    {
+        "symbol": "OXT",
+        "id": "orchid-protocol",
+        "name": "Orchid Protocol",
+        "mcap": 10984790.0,
+        "vol": 1249113.0,
+        "vol_to_mcap": 0.1137129612855594,
+        "commit_count_4w": 1
+    },
+    {
+        "symbol": "LAT",
+        "id": "platon-network",
+        "name": "PlatON Network",
+        "mcap": 10433111.0,
+        "vol": 3372087.0,
+        "vol_to_mcap": 0.32321011441362024,
+        "commit_count_4w": 2
+    }
+]

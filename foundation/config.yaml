@@ -1,0 +1,59 @@
+coingecko_api_url: "https://api.coingecko.com/api/v3"
+defillama_api_url: "https://api.llama.fi"
+min_market_cap: 10000000
+min_daily_volume: 750000
+universe_limit: 2000
+stablecoin_keywords:
+  - usd
+  - usdt
+  - usdc
+  - dai
+  - tusd
+  - busd
+  - usdp
+  - fdusd
+  - pyusd
+  - eur
+  - jpy
+  - gbp
+  - gold
+  - silver
+  - paxg
+  - tether
+  - stETH
+  - wstETH
+  - wrapped
+  - yield
+  - liquid
+  - staked
+  - mirror
+  - peg
+  - synthetic
+  - index
+  - basket
+  - stable
+  - reserve
+  - standard
+exclude_list:
+  - USDT
+  - USDC
+  - DAI
+  - BUSD
+  - TUSD
+  - USDP
+  - FDUSD
+  - PYUSD
+  - WBTC
+  - WETH
+  - STETH
+  - WSTETH
+  - RETH
+  - WBNB
+  - WAVAX
+  - WMATIC
+  - cbETH
+  - swETH
+  - mETH
+  - eETH
+  - osETH
+  - vETH

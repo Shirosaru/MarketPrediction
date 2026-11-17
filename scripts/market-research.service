@@ -1,0 +1,8 @@
+[Unit]
+Description=Daily paper-only crypto research
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home2/MarketAnalysis
+ExecStart=/usr/bin/python -m altseason.periodic_research
+TimeoutStartSec=300

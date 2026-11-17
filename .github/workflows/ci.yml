@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas numpy scikit-learn pytest pandera duckdb yfinance ffn requests pyyaml tqdm tensorboard gymnasium torch matplotlib seaborn plotly jupyter ipykernel rich tabulate pyarrow polars openpyxl xlrd lxml beautifulsoup4 altair statsmodels networkx joblib cachetools click typer fastapi uvicorn pydantic aiohttp httpx pyjwt cryptography pytest-cov coverage mypy black isort flake8 pre-commit
+      - name: Run tests
+        run: pytest tests/ --maxfail=1 --disable-warnings -q
+      - name: Run type checks
+        run: mypy foundation/
+      - name: Run lint
+        run: flake8 foundation/
