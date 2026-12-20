@@ -27,6 +27,8 @@ core.*
 *.ckpt
 *.safetensors
 *.tfevents.*
+/.lake/
+/.cache/
 /MarketData/
 /1
 /archive/

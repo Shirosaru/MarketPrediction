@@ -23,3 +23,9 @@ jobs:
         run: mypy foundation/
       - name: Run lint
         run: flake8 foundation/
+      - name: Build Lean mathematical checks
+        uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          build: true
+          build-args: ModelMath

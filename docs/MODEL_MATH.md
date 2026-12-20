@@ -2,6 +2,8 @@
 
 Every asset, holding, price and scenario in this document is invented for illustration. Nothing here represents a real portfolio or market quotation. The program can still fetch real market prices locally; outputs and journals are excluded from Git.
 
+The definitions and selected algebraic properties below are formalized in [`ModelMath.lean`](../ModelMath.lean) using Lean 4 and Mathlib: positive prices imply return greater than -100%; the relative-return comparison is equivalent to a cross-product comparison for positive starting prices; the target is binary; each Brier error term is in $[0,1]$ for a valid probability and binary outcome; the feedback shrinkage stays in $[0,1]$; and the fictional stress arithmetic is exact. CI runs `lake build ModelMath` through the Lean GitHub Action. These proofs do not prove that the Python implementation matches every detail, that input data are correct, that logistic regression is calibrated, or that a strategy is profitable.
+
 ## Returns and Outcome
 
 Let $P_{i,t}$ be an asset's completed daily close and $B_t$ be the benchmark's completed close. Only bars before the UTC evaluation date are used. For each lookback $k$ in $\{5,30\}$:

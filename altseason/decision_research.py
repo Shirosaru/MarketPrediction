@@ -49,7 +49,7 @@ def review_news_with_jev(text):
         if isinstance(probability, bool) or not isinstance(probability, (int, float)) or not math.isfinite(probability) or not 0 <= probability <= 1:
             raise ValueError("invalid Jev probability")
         probabilities[name] = float(probability)
-        return {"model": JEV_MODEL, "question_version": "news-risk-v1", "reviewed_at": datetime.now(timezone.utc).isoformat(),
+    return {"model": JEV_MODEL, "question_version": "news-risk-v1", "reviewed_at": datetime.now(timezone.utc).isoformat(),
             "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
             "probabilities": probabilities, "disposition": "HUMAN_REVIEW", "validated_for_trading": False}
 
@@ -76,10 +76,10 @@ def learn_feedback(outcomes, min_train=10, min_test=5):
             "test_brier": test_errors, "baseline_brier": baseline}
 
 
-def evaluate_prices(prices, symbol, as_of, horizon=30, min_train=60, min_test=20):
-    """Train on matured labels, evaluate chronologically, and return a paper signal."""
-    if horizon < 1 or min_train < 2 or min_test < 1:
-        raise ValueError("horizon and sample minimums must be positive")
+def prepare_price_features(prices, symbol, as_of, horizon):
+    """Build point-in-time features and matured BTC-relative labels."""
+    if horizon < 1:
+        raise ValueError("horizon must be positive")
     data = prices.copy()
     data["date"] = pd.to_datetime(data["date"], utc=True, errors="raise")
     data["symbol"] = data["symbol"].astype(str).str.upper()
@@ -111,6 +111,14 @@ def evaluate_prices(prices, symbol, as_of, horizon=30, min_train=60, min_test=20
     future_btc = btc.shift(-horizon) / btc - 1
     labels = (future_asset > future_btc).astype(float).where(future_asset.notna() & future_btc.notna())
     labeled = features.join(labels.rename("label")).dropna()
+    return symbol, cutoff, features, labeled
+
+
+def evaluate_prices(prices, symbol, as_of, horizon=30, min_train=60, min_test=20):
+    """Train on matured labels, evaluate chronologically, and return a paper signal."""
+    if min_train < 2 or min_test < 1:
+        raise ValueError("sample minimums must be positive")
+    symbol, cutoff, features, labeled = prepare_price_features(prices, symbol, as_of, horizon)
     if len(labeled) < min_train + min_test:
         return {"symbol": symbol, "status": "insufficient_data", "action": "ABSTAIN"}
     split = labeled.index[int(len(labeled) * 0.7)]

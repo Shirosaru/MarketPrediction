@@ -10,6 +10,7 @@ from altseason.decision_research import (
     review_journal, review_news_with_jev,
 )
 from altseason.periodic_research import fetch_prices, run_once
+from altseason.walk_forward import walk_forward
 
 
 @pytest.fixture
@@ -128,12 +129,16 @@ def test_jev_review_pins_model_and_requires_human(monkeypatch):
     result = review_news_with_jev("A protocol reports an incident.")
     assert result["disposition"] == "HUMAN_REVIEW"
     assert result["validated_for_trading"] is False
-    assert result["probabilities"]["reported_exploit"] == 0.9
+    assert result["probabilities"] == {"reported_exploit": 0.9, "reported_regulatory_action": 0.2}
     payload["model"] = "jev-latest"
     with pytest.raises(ValueError, match="model"):
         review_news_with_jev("news")
     payload["model"] = JEV_MODEL
     payload["answers"]["reported_exploit"]["noul"] = float("nan")
+    with pytest.raises(ValueError, match="probability"):
+        review_news_with_jev("news")
+    payload["answers"]["reported_exploit"]["noul"] = 0.9
+    payload["answers"]["reported_regulatory_action"]["noul"] = float("nan")
     with pytest.raises(ValueError, match="probability"):
         review_news_with_jev("news")
     del payload["answers"]["reported_exploit"]
@@ -202,3 +207,98 @@ def test_periodic_fetch_paginates_back_to_oldest_forecast():
     result = fetch_prices(pd.Timestamp("2026-02-05", tz="UTC"), session=session, earliest=dates[0])
     assert session.calls == 8
     assert result.groupby("symbol").size().to_dict() == {"BTC": 1200, "ETH": 1200, "SOL": 1200, "AAVE": 1200}
+
+
+def test_walk_forward_purges_labels_and_reserves_holdout(prices):
+    holdout = pd.Timestamp("2025-10-01", tz="UTC")
+    result = walk_forward(prices, "SOL", "2026-02-05", holdout, horizon=5, min_train=30, fold_days=20)
+    assert result["status"] == "evaluated"
+    for name, period in result["periods"].items():
+        assert period["evaluated_count"] > 0
+        assert sum(fold["test_count"] for fold in period["folds"] if fold["status"] == "evaluated") == period["evaluated_count"]
+        assert set(period["scores"]) == {"model", "base_rate", "momentum"}
+        for fold in period["folds"]:
+            if fold["status"] == "evaluated":
+                assert pd.Timestamp(fold["last_train_label_date"]) < pd.Timestamp(fold["start"])
+                if name == "development":
+                    assert pd.Timestamp(fold["last_test_label_date"]) < holdout
+                else:
+                    assert pd.Timestamp(fold["start"]) >= holdout
+                assert pd.Timestamp(fold["last_test_label_date"]) < pd.Timestamp("2026-02-05", tz="UTC")
+
+
+def test_walk_forward_scores_match_explicit_predictions(prices):
+    from sklearn.linear_model import LogisticRegression
+    from altseason.decision_research import FEATURES, prepare_price_features
+
+    result = walk_forward(prices, "SOL", "2026-02-05", "2025-10-01", horizon=5, min_train=30, fold_days=20)
+    fold = next(f for f in result["periods"]["holdout"]["folds"] if f["status"] == "evaluated")
+    _, _, _, labeled = prepare_price_features(prices, "SOL", "2026-02-05", 5)
+    start, end = pd.Timestamp(fold["start"]), pd.Timestamp(fold["end_exclusive"])
+    train = labeled[labeled.index + pd.Timedelta(days=5) < start]
+    test = labeled[(labeled.index >= start) & (labeled.index < end)]
+    predictions = LogisticRegression(max_iter=1000, random_state=0).fit(
+        train[FEATURES], train["label"]).predict_proba(test[FEATURES])[:, 1]
+    assert fold["model_brier"] == pytest.approx(np.mean((predictions - test["label"]) ** 2))
+    assert fold["baseline_brier"] == pytest.approx(np.mean((train["label"].mean() - test["label"]) ** 2))
+
+
+def test_walk_forward_excludes_future_and_reports_insufficient_data(prices):
+    args = ("SOL", "2025-12-01", "2025-09-01")
+    expected = walk_forward(prices, *args, horizon=5, min_train=30)
+    changed = prices.copy()
+    changed.loc[changed["date"] >= pd.Timestamp("2025-12-01", tz="UTC"), "close"] *= 100
+    assert walk_forward(changed, *args, horizon=5, min_train=30) == expected
+    short = walk_forward(prices, "SOL", "2025-03-01", "2025-02-15", horizon=30)
+    assert short["status"] == "insufficient_data"
+    with pytest.raises(ValueError, match="holdout_start"):
+        walk_forward(prices, "SOL", "2025-12-01", "2025-12-01")
+
+
+def test_walk_forward_non_overlapping_scores_use_spaced_dates(prices):
+    from sklearn.linear_model import LogisticRegression
+    from altseason.decision_research import FEATURES, prepare_price_features
+
+    horizon = 5
+    result = walk_forward(prices, "SOL", "2026-02-05", "2025-10-01", horizon=horizon,
+                          min_train=30, fold_days=20)
+    _, _, _, labeled = prepare_price_features(prices, "SOL", "2026-02-05", horizon)
+    period = result["periods"]["holdout"]
+    dates, probabilities, outcomes = [], [], []
+    for fold in period["folds"]:
+        if fold["status"] != "evaluated":
+            continue
+        start, end = pd.Timestamp(fold["start"]), pd.Timestamp(fold["end_exclusive"])
+        train = labeled[labeled.index + pd.Timedelta(days=horizon) < start]
+        test = labeled[(labeled.index >= start) & (labeled.index < end)]
+        model = LogisticRegression(max_iter=1000, random_state=0).fit(train[FEATURES], train["label"])
+        dates.extend(test.index)
+        probabilities.extend(model.predict_proba(test[FEATURES])[:, 1])
+        outcomes.extend(test["label"])
+    selected = []
+    for i, date in enumerate(dates):
+        if not selected or date > dates[selected[-1]] + pd.Timedelta(days=horizon):
+            selected.append(i)
+    spaced = period["non_overlapping"]
+    assert spaced["count"] == len(selected) < period["evaluated_count"]
+    assert spaced["first_feature_date"] == dates[selected[0]].isoformat()
+    assert spaced["last_feature_date"] == dates[selected[-1]].isoformat()
+    assert spaced["scores"]["model"]["brier"] == pytest.approx(
+        np.mean((np.array(probabilities)[selected] - np.array(outcomes)[selected]) ** 2))
+
+
+def test_walk_forward_reports_single_class_and_cli_json(tmp_path, prices, monkeypatch, capsys):
+    from altseason import walk_forward as runner
+    import sys
+
+    monotonic = prices.copy()
+    dates = monotonic.groupby("symbol").cumcount()
+    monotonic["close"] = np.where(monotonic["symbol"] == "SOL", 1.01 ** dates, 1.001 ** dates)
+    path = tmp_path / "prices.csv"
+    monotonic.to_csv(path, index=False)
+    monkeypatch.setattr(sys, "argv", ["walk_forward", str(path), "SOL", "--as-of", "2026-02-05",
+                                     "--holdout-start", "2025-10-01", "--horizon", "5"])
+    runner.main()
+    result = json.loads(capsys.readouterr().out)
+    assert result["status"] == "insufficient_data"
+    assert any(fold["status"] == "single_training_class" for fold in result["periods"]["holdout"]["folds"])

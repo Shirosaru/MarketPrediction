@@ -16,9 +16,11 @@ EXCLUDE_LIST = set(_config["exclude_list"])
 
 def get_market_data(limit=2000):
     """Fetch broad market data from CoinGecko."""
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 0:
+        raise ValueError("limit must be a nonnegative integer")
     url = "https://api.coingecko.com/api/v3/coins/markets"
     per_page = 250
-    pages = (limit // per_page)
+    pages = (limit + per_page - 1) // per_page
     all_coins = []
     import logging
     logging.info(f"Fetching market data for top {limit} coins...")
@@ -56,7 +58,7 @@ def get_market_data(limit=2000):
         all_coins.extend(data)
         logging.info(f"  Page {page}/{pages} fetched ({len(data)} coins)")
         time.sleep(2.0)
-    return all_coins
+    return all_coins[:limit]
 
 def filter_universe(coins):
     """Apply aggressive Phase 0.1 filters."""
@@ -102,7 +104,8 @@ def filter_universe(coins):
             if commit_count == 0:
                 continue
         except Exception as e:
-            pass
+            logging.warning("Could not check developer activity for %s: %s", c['id'], e)
+            continue
 
         universe.append({
             'symbol': symbol,
@@ -111,7 +114,7 @@ def filter_universe(coins):
             'mcap': mcap,
             'vol': vol,
             'vol_to_mcap': vol / mcap if mcap > 0 else 0,
-            'commit_count_4w': commit_count if 'commit_count' in locals() else 0
+            'commit_count_4w': commit_count
         })
         
         if len(universe) % 10 == 0:
